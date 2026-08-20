@@ -1,17 +1,21 @@
 import { setRequestLocale } from "next-intl/server";
+import { Blog } from "@/components/Blog";
+import { getAllPosts } from "@/lib/blog";
+import type { Locale } from "@/i18n/routing";
 
 export default async function BlogPage({
   params,
 }: {
-  params: Promise<{ locale: string }>;
+  params: Promise<{ locale: Locale }>;
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
 
+  const posts = getAllPosts(locale);
+
   return (
-    <main className="px-6 py-10">
-      <h1>Blog</h1>
-      <p>Yakında.</p>
+    <main className="min-h-svh bg-void">
+      <Blog posts={posts} />
     </main>
   );
 }

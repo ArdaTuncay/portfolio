@@ -18,5 +18,28 @@
   },
   "preloader": {
     "name": "ARDA TUNCAY"
+  },
+  "about": {
+    "title": "/HAKKIMDA",
+    "bio": "Selçuk Üniversitesi Bilgisayar Mühendisliği 4. sınıf öğrencisi. Otonom sistemler, savunma sanayi teknolojileri ve yapay zeka odaklı çalışmalar. OpenCV/YOLOv8 tabanlı görüntü işleme, ROS 2 tabanlı robotik ve otonom araç algoritmaları üzerine aktif projeler. Hedef: YZ ve robotik sistemleri birleştirip karmaşık mühendislik problemlerine yenilikçi çözümler üretmek.",
+    "words": "YAPAY ZEKA ✳ OTONOM SİSTEMLER ✳ ROBOTİK ✳ ROS 2 ✳ GÖRÜNTÜ İŞLEME ✳"
+  },
+  "projects": {
+    "title": "/PROJELER",
+    "all": "Tümü",
+    "view": "GÖR"
+  },
+  "experience": {
+    "title": "/DENEYİM"
+  },
+  "press": {
+    "title": "/BASIN"
+  },
+  "blog": {
+    "title": "/BLOG",
+    "all": "Tümü",
+    "read": "Oku",
+    "empty": "Henüz yazı yok.",
+    "back": "Blog'a dön"
   }
 }

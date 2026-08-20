@@ -112,6 +112,7 @@ Preloader → Hero → Hakkımda → Projeler → Deneyim → Basın → Blog �
 - Custom cursor: `"use client"` component, mouse position tracking, sadece Projeler bölümü scope'unda mount edilir
 - Preloader: `sessionStorage` flag + `AnimatePresence` exit animasyonu
 - Büyük tipografi: `clamp()` ile responsive, `overflow-hidden` ile taşma kontrolü
+- **Windows dev sunucu notu:** Kök layout/middleware/provider dosyaları (next-intl config, MotionConfig vb.) değiştikten sonra HMR'a güvenmeyin — sunucuyu tam durdurup `.next` silip yeniden başlatın. Ayrıca Ctrl+C sonrası Node child process'i bazen arkada asılı kalabiliyor (port 3000 dolu görünür); yeniden başlatmadan önce `netstat -ano | findstr :3000` ile kontrol edip gerekirse `Stop-Process -Id <PID> -Force` ile temizleyin.
 
 ## 9. Yapım Fazları (Claude Code için)
 

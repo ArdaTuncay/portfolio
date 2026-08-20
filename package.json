@@ -3,15 +3,17 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"
   },
   "dependencies": {
     "framer-motion": "^13.1.0",
+    "gray-matter": "^4.0.3",
     "next": "^15.5.23",
     "next-intl": "^4.13.7",
+    "next-mdx-remote": "^6.0.0",
     "react": "^19",
     "react-dom": "^19",
     "resend": "^6.20.0",

@@ -1,9 +1,12 @@
-export type ProjectCategory =
-  | "Robotik"
-  | "Görüntü İşleme"
-  | "Yapay Zeka"
-  | "AI Agent"
-  | "Web";
+export const projectCategories = [
+  "Robotik",
+  "Görüntü İşleme",
+  "Yapay Zeka",
+  "AI Agent",
+  "Web",
+] as const;
+
+export type ProjectCategory = (typeof projectCategories)[number];
 
 export type ProjectStatus = "tamamlandı" | "devam";
 

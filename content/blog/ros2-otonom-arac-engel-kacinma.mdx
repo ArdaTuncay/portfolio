@@ -1,0 +1,27 @@
+---
+title: "ROS 2 ile Otonom Kara Aracında Engel Kaçınma"
+date: "2025-03-14"
+excerpt: "STW İnsansız Kara Aracı projesinde gerçek zamanlı engel kaçınma için ROS 2 üzerinde denediğimiz yaklaşımlar ve öğrendiklerimiz."
+tags: ["ROS 2", "Robotik", "Otonom Sistemler"]
+locale: "tr"
+---
+
+STW İnsansız Kara Aracı projesinde en çok zaman harcadığımız problemlerden biri, aracın gerçek zamanlı olarak beklenmedik engelleri fark edip güvenli bir şekilde etrafından dolaşabilmesiydi. Bu yazıda ROS 2 üzerinde denediğimiz yaklaşımı ve karşılaştığımız pratik sorunları kısaca özetliyorum.
+
+## Sensör füzyonu
+
+Tek bir sensöre güvenmek yerine LIDAR ve derinlik kamerasından gelen verileri aynı maliyet haritası (costmap) üzerinde birleştirdik. Bu sayede:
+
+- Cam yüzeylerde LIDAR'ın kaçırdığı engelleri kamera yakalayabiliyor
+- Düşük ışıkta kameranın zorlandığı durumlarda LIDAR devreye giriyor
+- İki sensör de aynı anda hata verirse aracı güvenli modda durduruyoruz
+
+## Yol yeniden planlama
+
+Statik bir global plan yerine, `nav2` tabanlı yerel planlayıcıyı her 100ms'de bir yeniden çalıştırarak aracın anlık engellere tepki verebilmesini sağladık. Bunun getirdiği en büyük ders:
+
+> Planlama frekansını artırmak her zaman daha "akıcı" bir hareket anlamına gelmiyor — hesaplama maliyeti ile tepki hızı arasında dikkatli bir denge kurmak gerekiyor.
+
+## Sıradaki adım
+
+Şu an üzerinde çalıştığımız konu, engelin sadece konumunu değil hareket yönünü de tahmin ederek daha öngörülü bir kaçınma davranışı kazandırmak. Bu konudaki ilerlemeyi ayrı bir yazıda paylaşacağım.

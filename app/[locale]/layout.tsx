@@ -4,6 +4,7 @@ import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
+import { MotionConfig } from "framer-motion";
 import "../globals.css";
 
 const anton = Anton({
@@ -57,7 +58,9 @@ export default async function LocaleLayout({
       className={`${anton.variable} ${spaceGrotesk.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-paper text-ink">
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider>
+          <MotionConfig reducedMotion="user">{children}</MotionConfig>
+        </NextIntlClientProvider>
       </body>
     </html>
   );
