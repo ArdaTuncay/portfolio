@@ -1,0 +1,22 @@
+{
+  "meta": {
+    "title": "Arda Tuncay — Otonom Sistemler & Yapay Zeka Geliştiricisi",
+    "description": "Arda Tuncay'ın kişisel portfolyo sitesi. Otonom sistemler, robotik, görüntü işleme ve yapay zeka projeleri."
+  },
+  "nav": {
+    "about": "Hakkımda",
+    "projects": "Projeler",
+    "blog": "Blog",
+    "contact": "İletişim"
+  },
+  "hero": {
+    "name": "ARDA TUNCAY",
+    "eyebrow": "OTONOM SİSTEMLER & YAPAY ZEKA GELİŞTİRİCİSİ",
+    "ctaProjects": "Projeler",
+    "ctaContact": "İletişim",
+    "scroll": "Scroll"
+  },
+  "preloader": {
+    "name": "ARDA TUNCAY"
+  }
+}

@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+:root {
+  --color-paper: #ffffff;
+  --color-paper-alt: #f4f4f2;
+  --color-ink: #0a0a0a;
+  --color-void: #0a0a0a;
+  --color-smoke: #6b6b68;
+  --color-mist: #e2e2df;
+  --color-line: rgba(10, 10, 10, 0.14);
+}
+
+@theme inline {
+  --color-paper: var(--color-paper);
+  --color-paper-alt: var(--color-paper-alt);
+  --color-ink: var(--color-ink);
+  --color-void: var(--color-void);
+  --color-smoke: var(--color-smoke);
+  --color-mist: var(--color-mist);
+  --color-line: var(--color-line);
+
+  --font-display: var(--font-anton);
+  --font-sans: var(--font-space-grotesk);
+
+  --animate-marquee: marquee 28s linear infinite;
+  --animate-bounce-y: bounce-y 1.6s ease-in-out infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes bounce-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(8px);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

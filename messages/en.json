@@ -1,0 +1,22 @@
+{
+  "meta": {
+    "title": "Arda Tuncay — Autonomous Systems & AI Developer",
+    "description": "Arda Tuncay's personal portfolio. Autonomous systems, robotics, computer vision and AI projects."
+  },
+  "nav": {
+    "about": "About",
+    "projects": "Projects",
+    "blog": "Blog",
+    "contact": "Contact"
+  },
+  "hero": {
+    "name": "ARDA TUNCAY",
+    "eyebrow": "AUTONOMOUS SYSTEMS & AI DEVELOPER",
+    "ctaProjects": "Projects",
+    "ctaContact": "Contact",
+    "scroll": "Scroll"
+  },
+  "preloader": {
+    "name": "ARDA TUNCAY"
+  }
+}
