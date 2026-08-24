@@ -5,8 +5,7 @@ import { motion } from "framer-motion";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { PostMeta } from "@/lib/blog";
-
-const easeOut = [0.16, 1, 0.3, 1] as const;
+import { useIsMobile, useRevealInView, revealMotion } from "@/hooks/useScrollReveal";
 
 function formatDate(date: string, locale: string) {
   return new Intl.DateTimeFormat(locale === "en" ? "en-US" : "tr-TR", {
@@ -20,6 +19,8 @@ export function Blog({ posts }: { posts: PostMeta[] }) {
   const t = useTranslations("blog");
   const locale = useLocale();
   const [tag, setTag] = useState<string | null>(null);
+  const isMobile = useIsMobile();
+  const heading = useRevealInView<HTMLHeadingElement>(0.5);
 
   const allTags = useMemo(
     () => Array.from(new Set(posts.flatMap((post) => post.tags))).sort(),
@@ -35,10 +36,8 @@ export function Blog({ posts }: { posts: PostMeta[] }) {
     >
       <div className="mx-auto flex w-full max-w-5xl flex-col gap-10 sm:gap-14">
         <motion.h2
-          initial={{ opacity: 0, y: 32 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.5 }}
-          transition={{ duration: 0.7, ease: easeOut }}
+          ref={heading.ref}
+          {...revealMotion(isMobile, heading.inView)}
           className="font-display text-[clamp(2.75rem,9vw,6.5rem)] leading-[0.92] tracking-tight"
         >
           {t("title")}
@@ -62,55 +61,75 @@ export function Blog({ posts }: { posts: PostMeta[] }) {
         ) : (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
             {filtered.map((post, index) => (
-              <motion.div
+              <BlogCard
                 key={post.slug}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.4 }}
-                transition={{
-                  duration: 0.6,
-                  delay: index * 0.08,
-                  ease: easeOut,
-                }}
-              >
-                <Link
-                  href={`/blog/${post.slug}`}
-                  className="group flex h-full flex-col gap-4 rounded-2xl border border-paper/12 bg-paper/[0.03] p-6 transition-colors duration-300 hover:bg-paper/[0.06] focus-visible:bg-paper/[0.06] focus-visible:outline-none sm:p-7"
-                >
-                  <div className="flex items-center gap-3 font-sans text-xs font-medium tracking-[0.12em] text-paper/45 uppercase">
-                    <span>{formatDate(post.date, locale)}</span>
-                    {post.tags[0] && (
-                      <>
-                        <span aria-hidden="true">·</span>
-                        <span>{post.tags[0]}</span>
-                      </>
-                    )}
-                  </div>
-
-                  <h3 className="font-display text-xl leading-tight tracking-tight sm:text-2xl">
-                    {post.title}
-                  </h3>
-
-                  <p className="line-clamp-3 flex-1 font-sans text-sm leading-relaxed text-paper/65 sm:text-base">
-                    {post.excerpt}
-                  </p>
-
-                  <span className="mt-2 inline-flex items-center gap-2 font-sans text-sm font-medium text-paper/85">
-                    {t("read")}
-                    <span
-                      aria-hidden="true"
-                      className="transition-transform duration-200 ease-out group-hover:translate-x-0.5"
-                    >
-                      →
-                    </span>
-                  </span>
-                </Link>
-              </motion.div>
+                post={post}
+                index={index}
+                locale={locale}
+                isMobile={isMobile}
+                readLabel={t("read")}
+              />
             ))}
           </div>
         )}
       </div>
     </section>
+  );
+}
+
+function BlogCard({
+  post,
+  index,
+  locale,
+  isMobile,
+  readLabel,
+}: {
+  post: PostMeta;
+  index: number;
+  locale: string;
+  isMobile: boolean;
+  readLabel: string;
+}) {
+  const { ref, inView } = useRevealInView<HTMLDivElement>(0.4);
+
+  return (
+    <motion.div
+      ref={ref}
+      {...revealMotion(isMobile, inView, { y: 24, duration: 0.6, delay: isMobile ? 0 : index * 0.08 })}
+    >
+      <Link
+        href={`/blog/${post.slug}`}
+        className="group flex h-full flex-col gap-4 rounded-2xl border border-paper/12 bg-paper/[0.03] p-6 transition-colors duration-300 hover:bg-paper/[0.06] focus-visible:bg-paper/[0.06] focus-visible:outline-none sm:p-7"
+      >
+        <div className="flex items-center gap-3 font-sans text-xs font-medium tracking-[0.12em] text-paper/45 uppercase">
+          <span>{formatDate(post.date, locale)}</span>
+          {post.tags[0] && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span>{post.tags[0]}</span>
+            </>
+          )}
+        </div>
+
+        <h3 className="font-display text-xl leading-tight tracking-tight sm:text-2xl">
+          {post.title}
+        </h3>
+
+        <p className="line-clamp-3 flex-1 font-sans text-sm leading-relaxed text-paper/65 sm:text-base">
+          {post.excerpt}
+        </p>
+
+        <span className="mt-2 inline-flex items-center gap-2 font-sans text-sm font-medium text-paper/85">
+          {readLabel}
+          <span
+            aria-hidden="true"
+            className="transition-transform duration-200 ease-out group-hover:translate-x-0.5"
+          >
+            →
+          </span>
+        </span>
+      </Link>
+    </motion.div>
   );
 }
 

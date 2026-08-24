@@ -6,6 +6,7 @@ import { Projects } from "@/components/Projects";
 import { Experience } from "@/components/Experience";
 import { Press } from "@/components/Press";
 import { Blog } from "@/components/Blog";
+import { Contact } from "@/components/Contact";
 import { getAllPosts } from "@/lib/blog";
 import type { Locale } from "@/i18n/routing";
 
@@ -29,6 +30,7 @@ export default async function HomePage({
         <Experience />
         <Press />
         <Blog posts={posts} />
+        <Contact />
       </main>
     </>
   );

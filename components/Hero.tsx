@@ -12,7 +12,7 @@ export function Hero() {
       id="hero"
       className="relative flex min-h-svh flex-col justify-between bg-paper px-6 py-6 sm:px-10 sm:py-8"
     >
-      <header className="relative z-10 flex items-start justify-between gap-6">
+      <header className="relative z-10 flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
         <p className="max-w-[9.5rem] font-sans text-[11px] font-medium tracking-[0.14em] text-smoke uppercase sm:max-w-[15rem] sm:text-xs">
           {t("eyebrow")}
         </p>

@@ -1,5 +1,27 @@
-import { setRequestLocale } from "next-intl/server";
-import { projects } from "@/data/projects";
+import type { Metadata } from "next";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Projects } from "@/components/Projects";
+import type { Locale } from "@/i18n/routing";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: Locale }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "seo" });
+
+  return {
+    title: t("projelerTitle"),
+    description: t("projelerDescription"),
+    alternates: { canonical: `/${locale}/projeler` },
+    openGraph: {
+      title: t("projelerTitle"),
+      description: t("projelerDescription"),
+      url: `/${locale}/projeler`,
+    },
+  };
+}
 
 export default async function ProjelerPage({
   params,
@@ -10,13 +32,8 @@ export default async function ProjelerPage({
   setRequestLocale(locale);
 
   return (
-    <main className="px-6 py-10">
-      <h1>Projeler</h1>
-      <ul>
-        {projects.map((project) => (
-          <li key={project.slug}>{project.title}</li>
-        ))}
-      </ul>
+    <main className="min-h-svh bg-paper-alt">
+      <Projects />
     </main>
   );
 }

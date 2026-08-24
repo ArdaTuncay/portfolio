@@ -91,6 +91,24 @@ Preloader → Hero → Hakkımda → Projeler → Deneyim → Basın → Blog �
 - Altta devasa **outline (sadece kontur) "ARDA TUNCAY"** yazısı
 - Sosyal linkler (GitHub, LinkedIn, email) + copyright
 
+### 5.8 Bağımsız Projeler ve CV Sayfaları (Faz 9)
+
+**`/projeler`** — Blog'un standalone listeleme sayfasıyla tutarlı bir yaklaşım: aynı liste + kategori filtresi + özel imleç/floating önizleme kartı bileşenleri, ama anasayfanın diğer bölümleri olmadan, kendi `<main>`'i içinde (Blog'da Faz 6'da yapılan `min-h-svh` düzeltmesiyle aynı desen). Üstte "/PROJELER" başlığı ve kısa bir üst bilgi metni.
+
+**`/projeler/[slug]`** — Şu an sadece başlık + açıklama render ediyor, brief'e uygun stil yok. Hedef:
+- Üstte "← Projelere dön" linki
+- Büyük Anton başlık, kategori + durum (tamamlandı/devam) etiketi
+- Tam açıklama (data/projects.ts'teki `description`)
+- Teknoloji chip'leri (liste bölümündeki floating kartla aynı stil)
+- GitHub/demo linkleri varsa buton olarak
+- Görsel yok — bunun yerine, listedeki floating önizleme kartına benzer büyük, teknik/şema hissi veren bir dekoratif blok (proje no, durum noktası) sayfa üstünde
+- Koyu ya da açık zemin — Projeler bölümüyle tutarlı olsun (açık zemin öneriyorum, listeyle aynı ton)
+
+**`/cv`** — Şu an muhtemelen tamamen boş/iskelet. Hedef:
+- Site tipografisiyle tutarlı basit bir özet: Hakkımda kısa metni, beceriler, deneyim özeti (Deneyim bölümüyle aynı veri, sade liste halinde)
+- Büyük, belirgin "CV İndir (TR)" / "Download CV (EN)" butonları → `public/cv-tr.pdf` ve `public/cv-en.pdf`
+- PDF dosyaları henüz yoksa placeholder/"yakında" durumu net gösterilsin, buton kırık link vermesin
+
 ## 6. Etkileşim & Mikro-animasyon Kuralları
 
 - Scroll reveal: Framer Motion `whileInView`, bölüm girişlerinde hafif fade+slide
@@ -125,6 +143,7 @@ Preloader → Hero → Hakkımda → Projeler → Deneyim → Basın → Blog �
 7. **Faz 6** — Blog (liste + MDX detay sayfası)
 8. **Faz 7** — İletişim/Footer (modal form, outline isim, Resend entegrasyonu)
 9. **Faz 8** — Mobil optimizasyon + genel performans/SEO taraması
+10. **Faz 9** — Bağımsız Projeler ve CV sayfaları (bkz. Bölüm 5.8) — orijinal planda atlanmış bir boşluk
 
 > Her faz bitiminde görsel olarak gözden geçirilip onay alındıktan sonra bir sonraki faza geçilir — "sayfa sayfa" ilerleme prensibi.
 
@@ -141,7 +160,7 @@ Preloader → Hero → Hakkımda → Projeler → Deneyim → Basın → Blog �
 ### Görsel Kendi Kendini Doğrulama (Self-QA)
 Her faz bitiminde Claude Code:
 1. Projeyi localhost'ta çalıştırsın (`npm run dev`)
-2. Puppeteer ile ekran görüntüsü alsın (proje içinde göreli/proje-içi yol kullanan basit bir `screenshot.mjs` scripti oluşturabilir — makineye özel sabit yol KULLANMA)
+2. **Playwright** ile ekran görüntüsü alsın ve etkileşimleri (tıklama, klavye, focus) programatik test etsin — `scripts/screenshot.mjs` gibi proje-içi göreli yol kullanan bir script, kalıcı devDependency olarak kurulu. Chrome uzantısı bağlantısına bağımlı değildir, bu yüzden tercih edilen yöntem budur.
 3. Görüntüyü kendi Read tool'uyla inceleyip bu dosyadaki hedeflerle karşılaştırsın (spacing, font boyutu, renk, hizalama)
 4. Farkları düzeltip en az bir kez daha ekran görüntüsü alıp doğrulasın
 5. Kullanıcıya "Faz X hazır" diyerek bildirsin ve bir sonraki faza onay almadan geçmesin

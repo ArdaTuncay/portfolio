@@ -1,12 +1,6 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
-import { z } from "zod";
-
-const contactSchema = z.object({
-  name: z.string().min(2).max(100),
-  email: z.string().email(),
-  message: z.string().min(10).max(2000),
-});
+import { contactSchema } from "@/lib/contact-schema";
 
 export async function POST(request: Request) {
   const body = await request.json();
@@ -30,7 +24,6 @@ export async function POST(request: Request) {
   const { name, email, message } = parsed.data;
   const resend = new Resend(apiKey);
 
-  // TODO: gönderen/alıcı adresleri ve şablon Faz 7'de netleştirilecek.
   const { error } = await resend.emails.send({
     from: "Portfolyo <onboarding@resend.dev>",
     to: "ceng.ardatuncay@gmail.com",

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { MDXRemote } from "next-mdx-remote/rsc";
@@ -5,6 +6,30 @@ import { Link } from "@/i18n/navigation";
 import { getPostBySlug } from "@/lib/blog";
 import { mdxComponents } from "@/components/mdx-components";
 import type { Locale } from "@/i18n/routing";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: Locale; slug: string }>;
+}): Promise<Metadata> {
+  const { locale, slug } = await params;
+  const post = getPostBySlug(slug, locale);
+  if (!post) return {};
+
+  return {
+    title: post.title,
+    description: post.excerpt,
+    alternates: { canonical: `/${locale}/blog/${slug}` },
+    openGraph: {
+      title: post.title,
+      description: post.excerpt,
+      url: `/${locale}/blog/${slug}`,
+      type: "article",
+      publishedTime: post.date,
+      tags: post.tags,
+    },
+  };
+}
 
 function formatDate(date: string, locale: string) {
   return new Intl.DateTimeFormat(locale === "en" ? "en-US" : "tr-TR", {

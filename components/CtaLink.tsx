@@ -2,9 +2,10 @@ type CtaLinkProps = {
   href: string;
   label: string;
   variant?: "solid" | "outline";
+  external?: boolean;
 };
 
-export function CtaLink({ href, label, variant = "solid" }: CtaLinkProps) {
+export function CtaLink({ href, label, variant = "solid", external = false }: CtaLinkProps) {
   const base =
     "group inline-flex items-center gap-2 rounded-full px-6 py-3 font-sans text-sm font-medium tracking-wide transition-transform duration-200 ease-out will-change-transform hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-paper focus-visible:ring-ink/50";
 
@@ -16,7 +17,12 @@ export function CtaLink({ href, label, variant = "solid" }: CtaLinkProps) {
   } as const;
 
   return (
-    <a href={href} className={`${base} ${variants[variant]}`}>
+    <a
+      href={href}
+      className={`${base} ${variants[variant]}`}
+      target={external ? "_blank" : undefined}
+      rel={external ? "noreferrer" : undefined}
+    >
       {label}
       <span
         aria-hidden="true"

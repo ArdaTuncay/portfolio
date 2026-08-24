@@ -3,6 +3,14 @@
     "title": "Arda Tuncay — Otonom Sistemler & Yapay Zeka Geliştiricisi",
     "description": "Arda Tuncay'ın kişisel portfolyo sitesi. Otonom sistemler, robotik, görüntü işleme ve yapay zeka projeleri."
   },
+  "seo": {
+    "projelerTitle": "Projeler",
+    "projelerDescription": "Robotik, görüntü işleme, yapay zeka ve web alanlarında Arda Tuncay'ın geliştirdiği projeler.",
+    "blogTitle": "Blog",
+    "blogDescription": "Otonom sistemler, robotik ve yapay zeka üzerine yazılar.",
+    "cvTitle": "CV",
+    "cvDescription": "Arda Tuncay'ın özgeçmişi — eğitim, deneyim ve beceriler."
+  },
   "nav": {
     "about": "Hakkımda",
     "projects": "Projeler",
@@ -27,7 +35,12 @@
   "projects": {
     "title": "/PROJELER",
     "all": "Tümü",
-    "view": "GÖR"
+    "view": "GÖR",
+    "back": "Projelere dön",
+    "github": "GitHub'da Gör",
+    "demo": "Demo'yu Gör",
+    "schema": "// SİSTEM ŞEMASI",
+    "stack": "YIĞIN"
   },
   "experience": {
     "title": "/DENEYİM"
@@ -41,5 +54,40 @@
     "read": "Oku",
     "empty": "Henüz yazı yok.",
     "back": "Blog'a dön"
+  },
+  "contact": {
+    "title": "BİRLİKTE ÇALIŞALIM",
+    "cta": "Mesaj Gönder",
+    "modalTitle": "Mesaj Gönder",
+    "close": "Kapat",
+    "nameLabel": "İsim",
+    "emailLabel": "E-posta",
+    "messageLabel": "Mesaj",
+    "send": "Gönder",
+    "sending": "Gönderiliyor...",
+    "successTitle": "Mesajın gönderildi",
+    "successBody": "En kısa sürede dönüş yapacağım.",
+    "errorBody": "Bir şeyler ters gitti. Lütfen tekrar dene ya da doğrudan e-posta gönder.",
+    "errors": {
+      "name": "İsim en az 2 karakter olmalı",
+      "email": "Geçerli bir e-posta adresi gir",
+      "message": "Mesaj en az 10 karakter olmalı"
+    },
+    "social": {
+      "github": "GitHub",
+      "linkedin": "LinkedIn",
+      "email": "E-posta"
+    },
+    "rights": "Tüm hakları saklıdır."
+  },
+  "cv": {
+    "title": "/CV",
+    "aboutTitle": "Hakkımda",
+    "skillsTitle": "Beceriler",
+    "experienceTitle": "Deneyim",
+    "downloadTitle": "CV İndir",
+    "downloadTr": "Türkçe (PDF)",
+    "downloadEn": "İngilizce (PDF)",
+    "comingSoon": "Yakında"
   }
 }

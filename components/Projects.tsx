@@ -1,11 +1,12 @@
 "use client";
 
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { type ReactNode, useRef, useState } from "react";
 import { useMotionValue, useSpring } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { projects, projectCategories, type ProjectCategory } from "@/data/projects";
 import { ProjectCursor } from "@/components/ProjectCursor";
+import { useIsPointerFine } from "@/hooks/useScrollReveal";
 
 type Filter = "all" | ProjectCategory;
 
@@ -16,7 +17,7 @@ export function Projects() {
 
   const [filter, setFilter] = useState<Filter>("all");
   const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
-  const [isFine, setIsFine] = useState(false);
+  const isFine = useIsPointerFine();
   const [inside, setInside] = useState(false);
   const [flip, setFlip] = useState(false);
 
@@ -26,14 +27,6 @@ export function Projects() {
   const cursorY = useSpring(rawY, { stiffness: 500, damping: 40, mass: 0.4 });
   const cardX = useSpring(rawX, { stiffness: 140, damping: 20, mass: 0.6 });
   const cardY = useSpring(rawY, { stiffness: 140, damping: 20, mass: 0.6 });
-
-  useEffect(() => {
-    const mq = window.matchMedia("(pointer: fine)");
-    setIsFine(mq.matches);
-    const handler = (e: MediaQueryListEvent) => setIsFine(e.matches);
-    mq.addEventListener("change", handler);
-    return () => mq.removeEventListener("change", handler);
-  }, []);
 
   function handleMouseMove(event: React.MouseEvent<HTMLElement>) {
     const rect = sectionRef.current?.getBoundingClientRect();

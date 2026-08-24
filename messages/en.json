@@ -3,6 +3,14 @@
     "title": "Arda Tuncay — Autonomous Systems & AI Developer",
     "description": "Arda Tuncay's personal portfolio. Autonomous systems, robotics, computer vision and AI projects."
   },
+  "seo": {
+    "projelerTitle": "Projects",
+    "projelerDescription": "Projects by Arda Tuncay across robotics, computer vision, artificial intelligence, and web.",
+    "blogTitle": "Blog",
+    "blogDescription": "Writing on autonomous systems, robotics, and artificial intelligence.",
+    "cvTitle": "CV",
+    "cvDescription": "Arda Tuncay's résumé — education, experience, and skills."
+  },
   "nav": {
     "about": "About",
     "projects": "Projects",
@@ -27,7 +35,12 @@
   "projects": {
     "title": "/PROJECTS",
     "all": "All",
-    "view": "VIEW"
+    "view": "VIEW",
+    "back": "Back to projects",
+    "github": "View on GitHub",
+    "demo": "View demo",
+    "schema": "// SYSTEM SCHEMA",
+    "stack": "STACK"
   },
   "experience": {
     "title": "/EXPERIENCE"
@@ -41,5 +54,40 @@
     "read": "Read",
     "empty": "No posts yet.",
     "back": "Back to blog"
+  },
+  "contact": {
+    "title": "LET'S WORK TOGETHER",
+    "cta": "Send a Message",
+    "modalTitle": "Send a Message",
+    "close": "Close",
+    "nameLabel": "Name",
+    "emailLabel": "Email",
+    "messageLabel": "Message",
+    "send": "Send",
+    "sending": "Sending...",
+    "successTitle": "Message sent",
+    "successBody": "I'll get back to you as soon as possible.",
+    "errorBody": "Something went wrong. Please try again or email me directly.",
+    "errors": {
+      "name": "Name must be at least 2 characters",
+      "email": "Enter a valid email address",
+      "message": "Message must be at least 10 characters"
+    },
+    "social": {
+      "github": "GitHub",
+      "linkedin": "LinkedIn",
+      "email": "Email"
+    },
+    "rights": "All rights reserved."
+  },
+  "cv": {
+    "title": "/CV",
+    "aboutTitle": "About",
+    "skillsTitle": "Skills",
+    "experienceTitle": "Experience",
+    "downloadTitle": "Download CV",
+    "downloadTr": "Turkish (PDF)",
+    "downloadEn": "English (PDF)",
+    "comingSoon": "Coming soon"
   }
 }
