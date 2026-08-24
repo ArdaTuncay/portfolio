@@ -35,6 +35,7 @@ Preloader → Hero → Hakkımda → Projeler → Deneyim → Basın → Blog �
 - **Başlık:** çok kalın, condensed grotesk — Anton, Archivo Black veya Bebas Neue (Google Fonts, hızlı entegrasyon). Sıkı/negatif letter-spacing.
 - **Gövde:** temiz modern sans-serif — Space Grotesk veya Inter.
 - Büyük tipografide `clamp()` ile responsive boyutlandırma, taşmayı önlemek için `overflow-hidden`.
+- **Bölüm başlıkları düz metin, "/" ön eki YOK** — "HAKKIMDA", "PROJELER", "DENEYİM", "BASIN", "BLOG" gibi tüm bölüm başlıklarından baştaki "/" işareti kaldırılır (önceki tasarımda vardı, kaldırıldı — site genelinde tutarlı olacak şekilde).
 
 ## 5. Bölüm Bölüm Detay
 
@@ -54,9 +55,9 @@ Preloader → Hero → Hakkımda → Projeler → Deneyim → Basın → Blog �
 
 ### 5.2 Hakkımda
 - Zemin siyah, tipografi beyaz
-- Büyük **"/HAKKIMDA"** başlığı, scroll ile içeri giriyor
+- Büyük **"HAKKIMDA"** başlığı, scroll ile içeri giriyor
 - Bio paragrafı (CLAUDE.md Bölüm 5'teki seed içerik)
-- Altında sürekli kayan kelime şeridi (marquee) — **placeholder:** "YAPAY ZEKA ✳ OTONOM SİSTEMLER ✳ ROBOTİK ✳ ROS 2 ✳ GÖRÜNTÜ İŞLEME" — kullanıcı kendi kelimelerini verince güncellenecek
+- Altında sürekli kayan kelime şeridi (marquee) — güncel içerik: "Yapay Zeka ✳ Otonom Sistemler ✳ Robotik ✳ Görüntü İşleme ✳ Gerçek Zamanlı Sistemler ✳ Otomasyon ✳ YZ Mühendisliği" (ROS 2 kaldırıldı — kullanıcı istemedi)
 
 ### 5.3 Projeler
 - Zemin açık
@@ -93,7 +94,7 @@ Preloader → Hero → Hakkımda → Projeler → Deneyim → Basın → Blog �
 
 ### 5.8 Bağımsız Projeler ve CV Sayfaları (Faz 9)
 
-**`/projeler`** — Blog'un standalone listeleme sayfasıyla tutarlı bir yaklaşım: aynı liste + kategori filtresi + özel imleç/floating önizleme kartı bileşenleri, ama anasayfanın diğer bölümleri olmadan, kendi `<main>`'i içinde (Blog'da Faz 6'da yapılan `min-h-svh` düzeltmesiyle aynı desen). Üstte "/PROJELER" başlığı ve kısa bir üst bilgi metni.
+**`/projeler`** — Blog'un standalone listeleme sayfasıyla tutarlı bir yaklaşım: aynı liste + kategori filtresi + özel imleç/floating önizleme kartı bileşenleri, ama anasayfanın diğer bölümleri olmadan, kendi `<main>`'i içinde (Blog'da Faz 6'da yapılan `min-h-svh` düzeltmesiyle aynı desen). Üstte "PROJELER" başlığı ve kısa bir üst bilgi metni.
 
 **`/projeler/[slug]`** — Şu an sadece başlık + açıklama render ediyor, brief'e uygun stil yok. Hedef:
 - Üstte "← Projelere dön" linki

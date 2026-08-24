@@ -28,12 +28,12 @@
     "name": "ARDA TUNCAY"
   },
   "about": {
-    "title": "/ABOUT",
-    "bio": "Senior Computer Engineering student at Selçuk University. Focused on autonomous systems, defense industry technologies, and artificial intelligence. Actively working on OpenCV/YOLOv8-based computer vision, ROS 2-based robotics, and autonomous vehicle algorithms. Goal: combining AI and robotics to build innovative solutions for complex engineering problems.",
-    "words": "ARTIFICIAL INTELLIGENCE ✳ AUTONOMOUS SYSTEMS ✳ ROBOTICS ✳ ROS 2 ✳ COMPUTER VISION ✳"
+    "title": "ABOUT",
+    "bio": "I'm Arda Tuncay, a Computer Engineering student at Selçuk University. My main focus is building my own systems in artificial intelligence, and I'm currently developing projects actively in that direction.",
+    "words": "ARTIFICIAL INTELLIGENCE ✳ AUTONOMOUS SYSTEMS ✳ ROBOTICS ✳ COMPUTER VISION ✳ REAL-TIME SYSTEMS ✳ AUTOMATION ✳ AI ENGINEERING ✳"
   },
   "projects": {
-    "title": "/PROJECTS",
+    "title": "PROJECTS",
     "all": "All",
     "view": "VIEW",
     "back": "Back to projects",
@@ -43,13 +43,13 @@
     "stack": "STACK"
   },
   "experience": {
-    "title": "/EXPERIENCE"
+    "title": "EXPERIENCE"
   },
   "press": {
-    "title": "/PRESS"
+    "title": "PRESS"
   },
   "blog": {
-    "title": "/BLOG",
+    "title": "BLOG",
     "all": "All",
     "read": "Read",
     "empty": "No posts yet.",
@@ -81,7 +81,7 @@
     "rights": "All rights reserved."
   },
   "cv": {
-    "title": "/CV",
+    "title": "CV",
     "aboutTitle": "About",
     "skillsTitle": "Skills",
     "experienceTitle": "Experience",

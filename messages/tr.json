@@ -28,12 +28,12 @@
     "name": "ARDA TUNCAY"
   },
   "about": {
-    "title": "/HAKKIMDA",
-    "bio": "Selçuk Üniversitesi Bilgisayar Mühendisliği 4. sınıf öğrencisi. Otonom sistemler, savunma sanayi teknolojileri ve yapay zeka odaklı çalışmalar. OpenCV/YOLOv8 tabanlı görüntü işleme, ROS 2 tabanlı robotik ve otonom araç algoritmaları üzerine aktif projeler. Hedef: YZ ve robotik sistemleri birleştirip karmaşık mühendislik problemlerine yenilikçi çözümler üretmek.",
-    "words": "YAPAY ZEKA ✳ OTONOM SİSTEMLER ✳ ROBOTİK ✳ ROS 2 ✳ GÖRÜNTÜ İŞLEME ✳"
+    "title": "HAKKIMDA",
+    "bio": "Ben Arda Tuncay, Selçuk Üniversitesi Bilgisayar Mühendisliği öğrencisiyim. Ana odağım yapay zeka alanında kendi sistemlerimi kurmak. Şu anda bu yönde aktif olarak projeler geliştiriyorum.",
+    "words": "YAPAY ZEKA ✳ OTONOM SİSTEMLER ✳ ROBOTİK ✳ GÖRÜNTÜ İŞLEME ✳ GERÇEK ZAMANLI SİSTEMLER ✳ OTOMASYON ✳ YZ MÜHENDİSLİĞİ ✳"
   },
   "projects": {
-    "title": "/PROJELER",
+    "title": "PROJELER",
     "all": "Tümü",
     "view": "GÖR",
     "back": "Projelere dön",
@@ -43,13 +43,13 @@
     "stack": "YIĞIN"
   },
   "experience": {
-    "title": "/DENEYİM"
+    "title": "DENEYİM"
   },
   "press": {
-    "title": "/BASIN"
+    "title": "BASIN"
   },
   "blog": {
-    "title": "/BLOG",
+    "title": "BLOG",
     "all": "Tümü",
     "read": "Oku",
     "empty": "Henüz yazı yok.",
@@ -81,7 +81,7 @@
     "rights": "Tüm hakları saklıdır."
   },
   "cv": {
-    "title": "/CV",
+    "title": "CV",
     "aboutTitle": "Hakkımda",
     "skillsTitle": "Beceriler",
     "experienceTitle": "Deneyim",
