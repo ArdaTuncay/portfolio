@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { press, type PressMention } from "@/data/experience";
 import {
@@ -53,27 +54,39 @@ function PressEntry({
   const { ref, inView } = useRevealInView<HTMLLIElement>(0.4);
   const isFine = useIsPointerFine();
   const [activeIndex, setActiveIndex] = useState(false);
-  const [open, setOpen] = useState(false);
-  // Dokunmatik cihazlarda tap, karşılığında mouseleave/blur gelmeyen bir
-  // mouseenter/focus tetikleyebiliyor — hover (activeIndex) sadece gerçek
-  // farede devreye giriyor, dokunmatikte tek gerçek durum `open` (tap toggle).
-  const revealed = isFine ? activeIndex || open : open;
+  // Dokunmatik cihazlarda hover yok — kart zaten gerçek bir link olduğu için
+  // açıklama dokunmatikte hep görünür, farede ise hover'da ortaya çıkıyor.
+  const revealed = isFine ? activeIndex : true;
+  const coverImage = item.images?.[0];
 
   return (
     <motion.li
       ref={ref}
       {...revealMotion(isMobile, inView, { y: 24, duration: 0.6, delay: isMobile ? 0 : index * 0.08 })}
-      className="relative overflow-hidden rounded-2xl border border-ink/10 bg-paper shadow-[0_1px_2px_rgba(10,10,10,0.04),0_16px_36px_-26px_rgba(10,10,10,0.3)] transition-transform duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_1px_2px_rgba(10,10,10,0.06),0_28px_52px_-24px_rgba(10,10,10,0.4)] focus-within:-translate-y-1"
+      className="group relative overflow-hidden rounded-2xl border border-ink/10 bg-paper shadow-[0_1px_2px_rgba(10,10,10,0.04),0_16px_36px_-26px_rgba(10,10,10,0.3)] transition-transform duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_1px_2px_rgba(10,10,10,0.06),0_28px_52px_-24px_rgba(10,10,10,0.4)] focus-within:-translate-y-1"
     >
-      <button
-        type="button"
+      {coverImage && (
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+          <Image
+            src={coverImage}
+            alt=""
+            fill
+            sizes="(min-width: 768px) 50vw, 100vw"
+            className="object-cover opacity-[0.16] transition-opacity duration-300 ease-out group-hover:opacity-25"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-paper via-paper/85 to-paper/50" />
+        </div>
+      )}
+
+      <a
+        href={item.link}
+        target="_blank"
+        rel="noopener noreferrer"
         onMouseEnter={() => setActiveIndex(true)}
         onMouseLeave={() => setActiveIndex(false)}
         onFocus={() => setActiveIndex(true)}
         onBlur={() => setActiveIndex(false)}
-        onClick={() => setOpen((current) => !current)}
-        aria-expanded={revealed}
-        className="flex w-full flex-col gap-4 px-6 py-6 text-left focus-visible:outline-none sm:px-8 sm:py-7"
+        className="relative flex w-full flex-col gap-4 px-6 py-6 text-left focus-visible:outline-none sm:px-8 sm:py-7"
       >
         <div className="flex items-center justify-between gap-6">
           <span className="font-display text-[clamp(1.6rem,4.8vw,3rem)] leading-none tracking-tight">
@@ -93,16 +106,21 @@ function PressEntry({
               scale: revealed ? 1 : 0.9,
             }}
             transition={{ duration: 0.25, ease: revealEase }}
-            className="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-ink text-paper sm:h-16 sm:w-16"
+            className="relative flex h-14 w-14 shrink-0 overflow-hidden rounded-lg bg-ink sm:h-16 sm:w-16"
           >
-            <div
-              className="pointer-events-none absolute inset-0 opacity-[0.12]"
-              style={{
-                backgroundImage:
-                  "repeating-linear-gradient(45deg, currentColor 0 1px, transparent 1px 10px)",
-              }}
-            />
-            <span className="relative font-display text-xl">{item.source.charAt(0)}</span>
+            {coverImage ? (
+              <Image
+                src={coverImage}
+                alt=""
+                fill
+                sizes="64px"
+                className="object-cover"
+              />
+            ) : (
+              <span className="relative flex h-full w-full items-center justify-center font-display text-xl text-paper">
+                {item.source.charAt(0)}
+              </span>
+            )}
           </motion.div>
 
           <motion.p
@@ -117,7 +135,7 @@ function PressEntry({
             {item.description}
           </motion.p>
         </div>
-      </button>
+      </a>
     </motion.li>
   );
 }
