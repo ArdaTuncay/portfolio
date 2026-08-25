@@ -65,10 +65,24 @@ export const projects: Project[] = [
     category: "AI Agent",
     status: "tamamlandı",
     summary:
-      "LangChain tabanlı üniversite bilgi asistanı, NLP + konuşma tanıma.",
+      "RAG tabanlı, sesli etkileşimli üniversite bilgi asistanı — yerel bilgi tabanı ile canlı arama arasında otomatik yönlendirme yapıyor.",
     description:
-      "LangChain üzerine kurulu, doğal dil işleme ve konuşma tanıma teknolojilerini bir araya getiren, öğrencilere üniversite ile ilgili sorularında yardımcı olan sesli bir asistan.",
-    tech: ["LangChain", "FastAPI", "Speech", "Python"],
+      "Selçuk AI, üniversite öğrencileri ve adayları için geliştirilmiş, sesle etkileşim kurulabilen bir RAG asistanı. Sabit bilgiler ChromaDB üzerinde yerel semantik arama ile yanıtlanırken, güncel haber ve duyurular Tavily Search API ve üniversite sitesinden çekilen canlı verilerle karşılanıyor; bir yönlendirme adımı, gelen soruyu hangi kaynağın cevaplayacağına karar veriyor. Cevap üretimi Groq üzerinden Llama 3.3 70B ile yapılıyor, sesli etkileşim ise tarayıcıdan doğrudan Vapi.ai'ye bağlanarak sağlanıyor.",
+    tech: [
+      "Python",
+      "Flask",
+      "ChromaDB",
+      "sentence-transformers",
+      "Groq API",
+      "Tavily Search API",
+      "Vapi.ai",
+    ],
+    images: [
+      {
+        src: "/projects/selcuk-ai/selcuk-ai-01-arayuz.png",
+        alt: "Selçuk AI arayüzü — sesli asistan ekranı",
+      },
+    ],
   },
   {
     slug: "teknofest-tarim",
