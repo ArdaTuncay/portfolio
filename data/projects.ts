@@ -44,10 +44,19 @@ export const projects: Project[] = [
     category: "Görüntü İşleme",
     status: "tamamlandı",
     summary:
-      "YOLOv8 ile plaka tespiti ve karakter tanıma, FastAPI REST endpoint.",
+      "YOLOv8 tabanlı, video ve fotoğraf üzerinde çalışan gerçek zamanlı araç plakası tespit ve karakter tanıma sistemi.",
     description:
-      "YOLOv8 tabanlı bir model ile araç plakalarının tespiti ve karakter tanıma işlemlerini gerçekleştiren, FastAPI üzerinden REST API olarak servis edilen bir sistem.",
-    tech: ["YOLOv8", "OpenCV", "FastAPI", "Python"],
+      "Video ve fotoğraf üzerinde çalışan, YOLOv8 tabanlı bir plaka tespit ve karakter tanıma sistemi. Plaka bölgesi bir modelle tespit edildikten sonra, kırpılan alan iki ayrı karakter tanıma modeliyle ve dört farklı görüntü ön işleme varyasyonuyla (gri tonlama, histogram eşitleme) okunuyor; en yüksek güven skoruna sahip sonuç seçilip yaygın OCR hataları (O↔0, I↔1, S↔5) otomatik düzeltiliyor. Tkinter tabanlı masaüstü arayüzünden video veya tek görsel işlenebiliyor, tespitler SQLite veritabanına kaydediliyor, gerekirse manuel plaka girişi de yapılabiliyor.",
+    tech: ["Python", "Ultralytics YOLOv8", "OpenCV", "Tkinter", "SQLite"],
+    links: {
+      github: "https://github.com/ArdaTuncay/plaka-tanima",
+    },
+    images: [
+      {
+        src: "/projects/plaka-tespit/plaka-tespit-01-arayuz.png",
+        alt: "Plaka tanıma masaüstü uygulaması arayüzü",
+      },
+    ],
   },
   {
     slug: "teknofest-havacilik-ai",
