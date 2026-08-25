@@ -1,0 +1,28 @@
+---
+title: "YOLOv8 ile Gerçek Zamanlı Plaka Tespiti Üzerine Notlar"
+date: "2024-09-28"
+excerpt: "Üzüm Teknoloji'deki stajım sırasında geliştirdiğim YOLOv8 tabanlı plaka tespit sisteminden, tutorial'larda pek yer bulmayan birkaç pratik ders."
+tags: ["YOLOv8", "Görüntü İşleme", "OpenCV"]
+locale: "tr"
+---
+
+Üzüm Teknoloji'deki stajım sırasında YOLOv8 üzerine kurulu bir plaka tespit sistemi geliştirdim. Bu yazıda, genelde tutorial'larda yer bulmayan birkaç pratik dersi topluyorum.
+
+## Veri, modelden daha önemli
+
+YOLOv8n'i YOLOv8s ile değiştirmek, eğitim setine birkaç yüz gece ve yağmurlu hava görüntüsü eklemekten daha küçük bir doğruluk artışı getirdi. Asıl darboğazın model kapasitesi değil, aydınlatma ve hava koşullarındaki uç durumlar olduğu ortaya çıktı.
+
+## OCR için tek aşama yerine iki aşama
+
+Karakterleri doğrudan tüm kareden okumaya çalışmak yerine, iki aşamalı bir pipeline çok daha iyi sonuç verdi:
+
+- YOLOv8 önce plaka bölgesini tespit ediyor
+- Kırpılan bölge, hafif bir OCR adımına aktarılıyor
+
+Bu sayede dedektörün işi basit kaldı (plakayı bul) ve karakter tanıma ayrı, uzmanlaşmış bir adıma bırakıldı — ikisini birbirinden bağımsız debug edip ayarlamak da bu sayede kolaylaştı.
+
+## İki modelin oybirliğine güvenmek yerine en iyisini seçmek
+
+Karakter tanımada tek bir modele güvenmek yerine, kırpılan plaka bölgesini iki ayrı model ve dört farklı ön işleme varyasyonuyla (orijinal, gri tonlama, histogram eşitleme kombinasyonları) paralel okutup en yüksek güven skoruna sahip sonucu seçen bir yaklaşım kullandım. Buna ek olarak çıktıyı, yaygın OCR hatalarına özel bir düzeltme katmanından (O↔0, I↔1, S↔5) geçirdim — bu, tek başına model doğruluğunu artırmaya çalışmaktan daha ucuz ve etkili bir kazanç oldu.
+
+Bu projenin doğrulama ve optimizasyon tarafına dair notları yakında paylaşacağım.

@@ -1,0 +1,25 @@
+---
+title: "The Glare Problem in WebRTC Signaling: Keeping the Backend Blind and Solving It on the Frontend"
+date: "2026-08-25"
+excerpt: "Keeping Zircle's backend completely blind to WebRTC signal content and resolving the glare problem on the frontend with Perfect Negotiation."
+tags: ["WebRTC", "Elixir", "Phoenix", "Zircle"]
+locale: "en"
+---
+
+The part of building Zircle's voice call infrastructure that took the most thought wasn't the WebRTC signaling setup itself — it was the case where both sides send a connection offer at the same time: the "glare" problem.
+
+## Keeping the backend blind to signaling
+
+The signaling server never needs to look at SDP or ICE candidate content — its only job is to swap the `from` field on an incoming message for the authenticated user's ID and relay it to everyone else in the room. The backend is a completely blind relay when it comes to content. One consequence of this: a newly joined user calls everyone already in the room, not the other way around — so every pair negotiates exactly once.
+
+## Glare: when both sides offer at the same time
+
+The real difficulty shows up in the rare but real scenario where both sides trigger an ICE restart at the same time. To handle this, I implemented the core idea behind Perfect Negotiation: logic built around `pc.signalingState` compares peer IDs lexicographically and assigns one side the "polite" role and the other "impolite." When a collision happens, the polite side rolls back its own offer with `setLocalDescription({ type: 'rollback' })` and accepts the incoming one instead.
+
+> Rather than both sides insisting "I'm right," having one predetermined side back down turns out to be the solution to most race conditions in distributed systems — as simple as that.
+
+## Deciding on TURN with data, not guesses
+
+I didn't want to invest in this infrastructure without knowing how many connections actually needed TURN relay. So I added a PII-free ICE diagnostic logging layer — it only records the candidate type and the connection outcome, never the IP address. TURN/STUN resolution is also three-tiered: it first tries the dynamic TURN API, falls back to a static TURN config, and falls back again to public STUN if neither is available.
+
+What I learned along the way: what I thought was the TURN provider's "dynamic token" product turned out to be a different product that issues fixed credentials — I only found out after getting constant 401s in production. The fix wasn't to add complexity, it was to remove it: it no longer makes any live API call and just returns a static list from config. An outage on the provider's side no longer affects the app at all.

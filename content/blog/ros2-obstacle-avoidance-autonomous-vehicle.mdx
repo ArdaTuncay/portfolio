@@ -1,0 +1,27 @@
+---
+title: "Obstacle Avoidance on an Autonomous Ground Vehicle with ROS 2"
+date: "2025-03-14"
+excerpt: "Approaches we tried on ROS 2 for real-time obstacle avoidance on the STW autonomous ground vehicle, and what we learned along the way."
+tags: ["ROS 2", "Robotics", "Autonomous Systems"]
+locale: "en"
+---
+
+One of the problems we spent the most time on in the STW autonomous ground vehicle project was getting the vehicle to notice unexpected obstacles in real time and safely steer around them. This post is a short summary of the approach we took on ROS 2 and the practical issues we ran into along the way.
+
+## Sensor fusion
+
+Instead of relying on a single sensor, we fused LIDAR and depth camera data onto the same costmap. This meant:
+
+- The camera catches obstacles LIDAR misses on glass surfaces
+- LIDAR takes over in low-light conditions where the camera struggles
+- If both sensors fail at once, the vehicle drops into a safe stop mode
+
+## Replanning the path
+
+Instead of a static global plan, we re-ran a `nav2`-based local planner every 100ms so the vehicle could react to obstacles as they appeared. The biggest lesson here:
+
+> Increasing the planning frequency doesn't automatically mean smoother motion — you need to carefully balance computation cost against reaction speed.
+
+## What's next
+
+We're currently working on predicting an obstacle's direction of movement, not just its position, to get more anticipatory avoidance behavior. I'll share progress on this in a separate post.

@@ -1,6 +1,6 @@
 ---
 title: "Notes on Real-Time License Plate Detection with YOLOv8"
-date: "2025-01-22"
+date: "2024-09-28"
 excerpt: "A few practical lessons from building a YOLOv8-based license plate detection pipeline during my internship at Üzüm Teknoloji."
 tags: ["YOLOv8", "Computer Vision", "OpenCV"]
 locale: "en"
@@ -21,16 +21,8 @@ Instead of trying to read characters directly from the full frame, a two-stage p
 
 This kept the detector's job simple (find the plate) and let a specialized step handle character recognition, which was easier to debug and tune independently.
 
-## Serving it with FastAPI
+## Picking the best of two models instead of trusting one
 
-Wrapping the pipeline in a FastAPI endpoint made it trivial to test against a live camera feed and to hand off a clean REST interface to the rest of the team — no extra glue code needed on either side.
-
-```python
-@app.post("/detect")
-async def detect_plate(file: UploadFile):
-    image = await file.read()
-    result = pipeline.run(image)
-    return {"plate": result.text, "confidence": result.confidence}
-```
+Instead of relying on a single model for character recognition, I ran the cropped plate region through two separate models across four preprocessing variants (original, grayscale, and histogram-equalization combinations) in parallel, then picked whichever result came back with the highest confidence score. On top of that, I ran the output through a correction pass for common OCR mistakes (O↔0, I↔1, S↔5) — a cheaper and more effective win than trying to squeeze more accuracy out of the model alone.
 
 More notes on the validation and optimization side of this project soon.
