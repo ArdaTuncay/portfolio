@@ -9,6 +9,7 @@
 - Tek sayfa (single page), scroll ile ilerleyen bölümler
 - Bölüm bölüm **alternatif açık/koyu zemin** (referanstaki gibi güçlü kontrast)
 - Görsel/fotoğraf yok — kimlik tamamen kalın tipografi ve hareketle kuruluyor
+- **İstisna (Faz 9 sonrası eklendi):** Proje detay sayfalarında (`/projeler/[slug]`), projenin gerçek ekran görüntüleri varsa gösterilir — bu, hero/nav/genel site kimliğindeki "görsel yok" kuralını bozmaz, sadece proje vaka analizi (case study) bağlamına özel bir istisnadır. Ekran görüntüsü olmayan projelerde TechSchema soyut bloğu fallback olarak kalmaya devam eder.
 - Monokrom (siyah/beyaz/gri) temel palet; aksan rengi şimdilik yok, ileride bir vurgu rengi eklenebilir (link/hover için — netleşince eklenir)
 - Geliştirme **faz faz** ilerleyecek: önce Hero tamamlanıp onaylanacak, sonra sıradaki bölüme geçilecek (bkz. Bölüm 9)
 

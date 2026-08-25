@@ -1,0 +1,25 @@
+---
+title: "WebRTC Sinyalleşmede Glare Problemi: Backend'i Kör Bırakıp Çözümü Frontend'e Taşımak"
+date: "2026-08-25"
+excerpt: "Zircle'ın sesli görüşme altyapısında backend'i WebRTC sinyal içeriğine tamamen kör bırakıp glare problemini Perfect Negotiation ile frontend'de çözme deneyimi."
+tags: ["WebRTC", "Elixir", "Phoenix", "Zircle"]
+locale: "tr"
+---
+
+Zircle'ın sesli görüşme altyapısını kurarken en çok kafa yorduğum kısım, WebRTC bağlantı kurulumunun (signaling) kendisi değil, iki tarafın aynı anda bağlantı teklifi göndermesi durumuydu — "glare" problemi.
+
+## Backend'i sinyale kör bırakmak
+
+Signaling sunucusunun SDP ya da ICE candidate içeriğine bakmasına hiç gerek yok — tek görevi, gelen mesajın `from` alanını kimliği doğrulanmış kullanıcı ID'siyle değiştirip odadaki diğer herkese iletmek. Backend içerik konusunda tamamen kör bir röle. Bunun bir sonucu olarak yeni katılan kullanıcı odadaki herkesi arıyor, tersi değil — böylece her çift tam olarak bir kez negotiate ediyor.
+
+## Glare: iki taraf aynı anda teklif verince
+
+Asıl zorluk, iki tarafın aynı anda ICE restart tetiklediği nadir ama gerçek senaryoda çıkıyor. Bunun için Perfect Negotiation'ın çekirdek fikrini uyguladım: `pc.signalingState`'e bakan bir mantıkla, peer ID'leri leksikografik olarak karşılaştırılıp taraflardan biri "polite" biri "impolite" rolüne atanıyor. Polite taraf, çakışma anında kendi teklifini `setLocalDescription({ type: 'rollback' })` ile geri çekip gelen teklifi kabul ediyor.
+
+> İki tarafın da "ben haklıyım" diye ısrar etmesi yerine, önceden belirlenmiş birinin geri adım atması — dağıtık sistemlerde çoğu yarış durumunun çözümü aslında bu kadar basit bir kural.
+
+## TURN kararını tahminle değil veriyle vermek
+
+Bağlantıların ne kadarının TURN relay'e ihtiyaç duyduğunu bilmeden bu altyapıya yatırım yapmak istemedim. Bu yüzden PII içermeyen bir ICE-diagnostic log katmanı ekledim — sadece candidate tipi ve bağlantı sonucu kaydediliyor, IP adresi hiçbir zaman loglanmıyor. STUN/TURN çözümü de üç kademeli: önce dinamik TURN API, yoksa statik TURN config, o da yoksa genel STUN'a düşüyor.
+
+Yol boyunca öğrendiğim şey: TURN sağlayıcısının "dinamik token" ürünü sandığım şey aslında sabit kimlik bilgisi veren farklı bir ürünmüş — üretimde sürekli 401 alınca fark ettim. Çözüm, karmaşıklaştırmak değil basitleştirmekti: artık hiç canlı API çağrısı yapmıyor, saf config'ten statik liste dönüyor. Sağlayıcıdaki bir kesinti artık uygulamayı hiç etkilemiyor.

@@ -21,8 +21,9 @@ export type Project = {
   links?: {
     github?: string;
     demo?: string;
+    download?: string;
   };
-  images?: string[];
+  images?: { src: string; alt: string }[];
 };
 
 export const projects: Project[] = [
@@ -81,12 +82,27 @@ export const projects: Project[] = [
   },
   {
     slug: "sesli-sohbet-uygulamasi",
-    title: "Sesli Sohbet Uygulaması",
+    title: "Zircle — Sesli Sohbet Uygulaması",
     category: "Web",
     status: "devam",
-    summary: "Discord benzeri gerçek zamanlı sesli sohbet.",
+    summary:
+      "Sunucu/kanal yapılı, gerçek zamanlı sesli ve yazılı sohbet platformu — Elixir/Phoenix backend, React/TypeScript frontend.",
     description:
-      "WebRTC tabanlı, gerçek zamanlı sesli sohbet imkanı sunan, Discord'a benzer bir web uygulaması. Geliştirmesi devam ediyor.",
-    tech: ["React", "WebRTC", "Node.js", "Socket.io"],
+      "Zircle, sunucu (guild) ve kanal yapısı, gerçek zamanlı mesajlaşma, WebRTC üzerinden P2P sesli görüşme ve arkadaşlık sistemini bir araya getiren tam-yığın bir sohbet uygulaması. Phoenix Channels ile tüm gerçek zamanlı iletişim (mesaj, yazıyor göstergesi, sunucu/DM bildirimleri, ses sinyalleşmesi) tek bir broadcast tabanlı mimari üzerinden yürüyor; backend WebRTC sinyal içeriğine hiç dokunmadan sadece kimlik doğrulanmış bir röle görevi görüyor. Hesap silme akışı KVKK'nın 'unutulma hakkı' ilkesine uygun şekilde anonimleştirme ile çalışıyor. Çekirdek özellik seti (mesajlaşma, DM, arkadaşlık, sesli kanallar, arama, kategori yönetimi) yüzlerce otomatik testle doğrulanmış durumda; UI yeniden tasarımı aktif olarak sürüyor.",
+    tech: ["Elixir", "Phoenix", "React", "TypeScript", "WebRTC"],
+    links: {
+      github: "https://github.com/ArdaTuncay/voiceprogram-monorepo",
+      demo: "https://zircle.vercel.app",
+      download:
+        "https://github.com/ArdaTuncay/voiceprogram-monorepo/releases/tag/desktop-v1",
+    },
+    images: [
+      { src: "/projects/zircle/zircle-01-giris.png", alt: "Giriş ekranı" },
+      {
+        src: "/projects/zircle/zircle-02-sunucu.png",
+        alt: "Sunucu ve metin/ses kanalları",
+      },
+      { src: "/projects/zircle/zircle-03-mesajlar.png", alt: "Direkt mesajlar" },
+    ],
   },
 ];

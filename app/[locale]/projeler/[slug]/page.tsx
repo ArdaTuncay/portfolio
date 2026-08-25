@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { projects } from "@/data/projects";
@@ -89,7 +90,7 @@ export default async function ProjeDetayPage({
           ))}
         </div>
 
-        {(project.links?.github || project.links?.demo) && (
+        {(project.links?.github || project.links?.demo || project.links?.download) && (
           <div className="mb-12 flex flex-wrap items-center gap-3 sm:gap-4">
             {project.links?.github && (
               <CtaLink href={project.links.github} label={t("github")} variant="solid" external />
@@ -97,10 +98,33 @@ export default async function ProjeDetayPage({
             {project.links?.demo && (
               <CtaLink href={project.links.demo} label={t("demo")} variant="outline" external />
             )}
+            {project.links?.download && (
+              <CtaLink href={project.links.download} label={t("download")} variant="outline" external />
+            )}
           </div>
         )}
 
         <TechSchema tech={project.tech} schemaLabel={t("schema")} stackLabel={t("stack")} />
+
+        {project.images && project.images.length > 0 && (
+          <div className="mt-8 flex flex-col gap-6">
+            {project.images.map((image) => (
+              <div
+                key={image.src}
+                className="overflow-hidden rounded-2xl border border-ink/12"
+              >
+                <Image
+                  src={image.src}
+                  alt={image.alt}
+                  width={2000}
+                  height={1143}
+                  className="h-auto w-full"
+                  sizes="(min-width: 768px) 768px, 100vw"
+                />
+              </div>
+            ))}
+          </div>
+        )}
       </article>
     </main>
   );
