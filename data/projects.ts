@@ -86,6 +86,9 @@ export const projects: Project[] = [
       "Tavily Search API",
       "Vapi.ai",
     ],
+    links: {
+      github: "https://github.com/ArdaTuncay/Selcuk-AI-Voice-Assistant",
+    },
     images: [
       {
         src: "/projects/selcuk-ai/selcuk-ai-01-arayuz.png",
