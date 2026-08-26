@@ -5,19 +5,37 @@ export type SkillGroup = {
 
 export const skills: SkillGroup[] = [
   {
-    category: "YZ & Görüntü İşleme",
-    items: ["Python", "OpenCV", "YOLOv8", "TensorFlow", "PyTorch", "scikit-learn", "MediaPipe", "Roboflow"],
+    category: "Diller",
+    items: ["Python", "TypeScript"],
   },
   {
-    category: "Robotik & Simülasyon",
+    category: "YZ & Görüntü İşleme",
+    items: [
+      "OpenCV",
+      "YOLOv8",
+      "TensorFlow",
+      "PyTorch",
+      "scikit-learn",
+      "MediaPipe",
+      "Roboflow",
+      "NumPy",
+      "Pandas",
+      "ChromaDB",
+      "sentence-transformers",
+      "Groq API",
+      "Vapi.ai",
+    ],
+  },
+  {
+    category: "Robotik & Gömülü Sistemler",
     items: ["ROS 2", "Gazebo", "Arduino", "Raspberry Pi", "Jetson Orin NX"],
   },
   {
-    category: "Framework & Kütüphaneler",
-    items: ["FastAPI", "Flask", "NumPy", "Pandas", "LangChain"],
+    category: "Web & Backend",
+    items: ["React", "Next.js", "Tailwind CSS", "Flask", "Elixir", "Phoenix", "WebRTC", "SQLite"],
   },
   {
-    category: "Web & Araçlar",
-    items: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Git", "Docker", "Linux"],
+    category: "Araçlar",
+    items: ["Git", "Docker", "Linux", "Tkinter"],
   },
 ];
