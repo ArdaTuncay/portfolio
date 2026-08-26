@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { ContactModal } from "@/components/ContactModal";
 import { useIsMobile, useRevealInView, revealMotion } from "@/hooks/useScrollReveal";
 
@@ -73,6 +74,12 @@ export function Contact() {
                 {t(`social.${link.key}`)}
               </a>
             ))}
+            <Link
+              href="/cv"
+              className="font-sans text-sm font-medium tracking-wide text-ink/70 underline-offset-4 transition-colors duration-200 hover:text-ink hover:underline focus-visible:text-ink focus-visible:underline focus-visible:outline-none"
+            >
+              {t("social.cv")}
+            </Link>
           </div>
           <p className="font-sans text-xs tracking-wide text-smoke">
             © {year} Arda Tuncay. {t("rights")}

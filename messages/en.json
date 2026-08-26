@@ -15,6 +15,7 @@
     "about": "About",
     "projects": "Projects",
     "blog": "Blog",
+    "cv": "CV",
     "contact": "Contact"
   },
   "hero": {
@@ -77,7 +78,8 @@
     "social": {
       "github": "GitHub",
       "linkedin": "LinkedIn",
-      "email": "Email"
+      "email": "Email",
+      "cv": "CV"
     },
     "rights": "All rights reserved."
   },

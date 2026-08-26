@@ -15,6 +15,7 @@
     "about": "Hakkımda",
     "projects": "Projeler",
     "blog": "Blog",
+    "cv": "CV",
     "contact": "İletişim"
   },
   "hero": {
@@ -77,7 +78,8 @@
     "social": {
       "github": "GitHub",
       "linkedin": "LinkedIn",
-      "email": "E-posta"
+      "email": "E-posta",
+      "cv": "CV"
     },
     "rights": "Tüm hakları saklıdır."
   },
