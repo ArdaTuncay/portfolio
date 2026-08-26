@@ -276,7 +276,7 @@ async function runBrowserChecks(browser) {
   await page.waitForURL((url) => url.pathname === "/tr/projeler");
   ok("geri linki /projeler'e dönüyor");
 
-  console.log("\n[11] /cv sayfası — PDF eksikken kırık link yok");
+  console.log("\n[11] /cv sayfası — PDF'ler mevcutken indirme linkleri çalışıyor");
   await page.goto(`${baseUrl}/tr/cv`, { waitUntil: "networkidle" });
   await page.screenshot({ path: path.join(outDir, "13-cv-page.png"), fullPage: true });
   ok("13-cv-page.png kaydedildi");
@@ -285,12 +285,16 @@ async function runBrowserChecks(browser) {
     Array.from(document.querySelectorAll('a[href$=".pdf"]')).map((el) => el.getAttribute("href"))
   );
   await assert(
-    pdfLinks.length === 0,
-    "/cv sayfasında PDF dosyaları yokken <a href> linki oluşturulmuyor",
+    pdfLinks.length === 2 && pdfLinks.includes("/cv-tr.pdf") && pdfLinks.includes("/cv-en.pdf"),
+    "/cv sayfasında TR ve EN PDF indirme linkleri mevcut",
     `bulunanlar=${JSON.stringify(pdfLinks)}`
   );
+  for (const href of pdfLinks) {
+    const res = await page.request.get(`${baseUrl}${href}`);
+    await assert(res.ok(), `${href} gerçekten indirilebiliyor (200)`, `status=${res.status()}`);
+  }
   const comingSoonCount = await page.getByText("Yakında").count();
-  await assert(comingSoonCount === 2, "TR ve EN için 'Yakında' placeholder'ı gösteriliyor", `count=${comingSoonCount}`);
+  await assert(comingSoonCount === 0, "'Yakında' placeholder'ı artık gösterilmiyor", `count=${comingSoonCount}`);
 
   const relevantErrors = consoleErrors.filter((e) => !e.includes("Failed to load resource"));
   await assert(relevantErrors.length === 0, "konsolda beklenmeyen hata yok", relevantErrors.join(" | "));

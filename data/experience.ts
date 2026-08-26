@@ -9,7 +9,7 @@ export type Experience = {
 
 export const experience: Experience[] = [
   {
-    period: "Haz 2024 – Eyl 2024",
+    period: "Haz 2025 – Eyl 2025",
     title: "Yapay Zeka & Görüntü İşleme Stajyeri",
     organization: "Üzüm Teknoloji",
     location: "Denizli Teknokent",

@@ -102,7 +102,7 @@ async function run(browser) {
   );
   await page.goBack({ waitUntil: "networkidle" });
 
-  console.log("\n[4] Basın: tap ile aç/kapa çalışıyor mu?");
+  console.log("\n[4] Basın: kart artık gerçek link — dokunmatikte açıklama hep görünür, tap dış sekmede açıyor mu?");
   // Not: bu test tek başına, taze bir sayfada çalıştırılıyor. Aynı `page`
   // üzerinde çokça scroll/tap/screenshot biriktikten sonra Chromium'un touch
   // emülasyonu "primary pointer"ı mouse'a kaydırabiliyor (bilinen Playwright/
@@ -111,22 +111,19 @@ async function run(browser) {
   const pressPage = await context.newPage();
   await pressPage.goto(`${baseUrl}/tr`, { waitUntil: "networkidle" });
   await pressPage.locator("#basin").scrollIntoViewIfNeeded();
-  const firstPressButton = pressPage.locator("#basin button").first();
-  const beforeExpanded = await firstPressButton.getAttribute("aria-expanded");
-  await firstPressButton.tap();
-  await pressPage.waitForTimeout(400);
-  const afterExpanded = await firstPressButton.getAttribute("aria-expanded");
+  const firstPressLink = pressPage.locator("#basin a").first();
+  const pressHref = await firstPressLink.getAttribute("href");
+  assert(!!pressHref && pressHref.startsWith("http"), "Basın kartı gerçek harici linke sahip", `href=${pressHref}`);
+  const descOpacity = await firstPressLink
+    .locator("p")
+    .evaluate((el) => getComputedStyle(el).opacity);
   assert(
-    beforeExpanded === "false" && afterExpanded === "true",
-    "Basın kartı tap ile açıldı (aria-expanded false → true)",
-    `before=${beforeExpanded} after=${afterExpanded}`
+    Number(descOpacity) > 0.9,
+    "Basın kartı açıklaması dokunmatikte varsayılan olarak görünür (hover'a gerek yok)",
+    `opacity=${descOpacity}`
   );
   await pressPage.screenshot({ path: path.join(outDir, "08-mobile-press-open.png") });
   ok("08-mobile-press-open.png kaydedildi");
-  await firstPressButton.tap();
-  await pressPage.waitForTimeout(400);
-  const closedAgain = await firstPressButton.getAttribute("aria-expanded");
-  assert(closedAgain === "false", "ikinci tap ile tekrar kapandı", `aria-expanded=${closedAgain}`);
   await pressPage.close();
 
   console.log("\n[5] Anchor-jump whileInView düzeltmesi (#basin'e doğrudan/instant atlama)");
@@ -229,7 +226,7 @@ async function run(browser) {
   assert(backNavigated, "proje detayında geri linki /projeler'e dönüyor", `url=${slugPage.url()}`);
   await slugPage.close();
 
-  console.log("\n[9] /cv sayfası (mobil) — PDF yoksa kırık link yok, net placeholder var");
+  console.log("\n[9] /cv sayfası (mobil) — PDF'ler mevcutken indirme linkleri çalışıyor");
   const cvPage = await context.newPage();
   await cvPage.goto(`${baseUrl}/tr/cv`, { waitUntil: "networkidle" });
   await cvPage.waitForTimeout(300);
@@ -240,16 +237,16 @@ async function run(browser) {
   );
   assert(!cvOverflow, "/cv yatay taşma yok");
 
-  const brokenPdfLinks = await cvPage.evaluate(() => {
+  const pdfLinks = await cvPage.evaluate(() => {
     return Array.from(document.querySelectorAll('a[href$=".pdf"]')).map((el) => el.getAttribute("href"));
   });
   assert(
-    brokenPdfLinks.length === 0,
-    "/cv sayfasında PDF dosyaları yokken kırık <a href> linki yok",
-    `bulunanlar=${JSON.stringify(brokenPdfLinks)}`
+    pdfLinks.length === 2 && pdfLinks.includes("/cv-tr.pdf") && pdfLinks.includes("/cv-en.pdf"),
+    "/cv sayfasında TR ve EN PDF indirme linkleri mevcut",
+    `bulunanlar=${JSON.stringify(pdfLinks)}`
   );
-  const comingSoonVisible = await cvPage.getByText("Yakında").first().isVisible();
-  assert(comingSoonVisible, "/cv PDF'ler eksikken 'Yakında' placeholder'ı görünür");
+  const comingSoonVisible = await cvPage.getByText("Yakında").first().isVisible().catch(() => false);
+  assert(!comingSoonVisible, "/cv PDF'ler mevcutken 'Yakında' placeholder'ı görünmüyor");
   await cvPage.close();
 
   const relevantErrors = consoleErrors.filter((e) => !e.includes("Failed to load resource"));
