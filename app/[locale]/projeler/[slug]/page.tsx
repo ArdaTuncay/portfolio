@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { projects } from "@/data/projects";
+import { projects, type Project } from "@/data/projects";
 import { Link } from "@/i18n/navigation";
 import { CtaLink } from "@/components/CtaLink";
 import { TechSchema } from "@/components/TechSchema";
@@ -108,24 +108,63 @@ export default async function ProjeDetayPage({
 
         {project.images && project.images.length > 0 && (
           <div className="mt-8 flex flex-col gap-6">
-            {project.images.map((image) => (
-              <div
-                key={image.src}
-                className="overflow-hidden rounded-2xl border border-ink/12"
-              >
-                <Image
-                  src={image.src}
-                  alt={image.alt}
-                  width={2000}
-                  height={1143}
-                  className="h-auto w-full"
-                  sizes="(min-width: 768px) 768px, 100vw"
-                />
-              </div>
-            ))}
+            {groupImages(project.images).map((group, index) =>
+              group.mobile ? (
+                <div
+                  key={`m-${index}`}
+                  className="grid grid-cols-2 items-start gap-4 sm:gap-6 md:grid-cols-3"
+                >
+                  {group.items.map((image) => (
+                    <div
+                      key={image.src}
+                      className="overflow-hidden rounded-2xl border border-ink/12"
+                    >
+                      <Image
+                        src={image.src}
+                        alt={image.alt}
+                        width={780}
+                        height={1700}
+                        className="h-auto w-full"
+                        sizes="(min-width: 768px) 250px, 50vw"
+                      />
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                group.items.map((image) => (
+                  <div
+                    key={image.src}
+                    className="overflow-hidden rounded-2xl border border-ink/12"
+                  >
+                    <Image
+                      src={image.src}
+                      alt={image.alt}
+                      width={2000}
+                      height={1143}
+                      className="h-auto w-full"
+                      sizes="(min-width: 768px) 768px, 100vw"
+                    />
+                  </div>
+                ))
+              ),
+            )}
           </div>
         )}
       </article>
     </main>
   );
+}
+
+type ProjectImage = NonNullable<Project["images"]>[number];
+
+// Ardışık telefon görüntülerini yan yana bir ızgarada, masaüstü görüntülerini tek tek gösterir.
+function groupImages(images: ProjectImage[]) {
+  const groups: { mobile: boolean; items: ProjectImage[] }[] = [];
+  for (const image of images) {
+    const mobile = Boolean(image.mobile);
+    const last = groups[groups.length - 1];
+    if (last && last.mobile === mobile) last.items.push(image);
+    else groups.push({ mobile, items: [image] });
+  }
+  return groups;
 }

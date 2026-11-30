@@ -103,8 +103,21 @@ export function Projects() {
                 <span className="font-display text-[clamp(1.5rem,4.4vw,3.25rem)] leading-none tracking-tight transition-opacity duration-200 group-hover:opacity-50 group-focus-visible:opacity-50">
                   {project.title}
                 </span>
-                <span className="shrink-0 font-sans text-xs font-medium tracking-[0.14em] text-smoke uppercase">
-                  {project.category}
+                <span className="flex shrink-0 flex-col items-end gap-1.5 font-sans text-xs font-medium tracking-[0.14em] text-smoke uppercase sm:flex-row sm:items-center sm:gap-4">
+                  <span>{project.category}</span>
+                  <span
+                    aria-hidden="true"
+                    className="hidden h-1 w-1 rounded-full bg-ink/25 sm:block"
+                  />
+                  <span className="flex items-center gap-1.5 tracking-[0.12em]">
+                    <span
+                      aria-hidden="true"
+                      className={`h-1.5 w-1.5 rounded-full ${
+                        project.status === "tamamlandı" ? "bg-ink" : "bg-ink/35"
+                      }`}
+                    />
+                    {project.status}
+                  </span>
                 </span>
               </Link>
             </li>
