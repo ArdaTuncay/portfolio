@@ -101,10 +101,6 @@ export const projects: Project[] = [
         src: "/projects/plaka-tespit/plaka-tespit-01-arayuz.png",
         alt: "Plaka tanıma masaüstü uygulaması arayüzü",
       },
-      {
-        src: "/projects/plaka-tespit/plaka-tespit-02-model-karsilastirma.jpg",
-        alt: "Üç farklı karakter tanıma modelinin aynı plaka üzerindeki çıktılarının karşılaştırması",
-      },
     ],
   },
   {

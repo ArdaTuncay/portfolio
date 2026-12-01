@@ -58,6 +58,10 @@ export async function generateMetadata({
       title: t("title"),
       description: t("description"),
     },
+    // Google Search Console doğrulaması (eski siteden taşındı)
+    verification: {
+      google: "-3NU3QQkhU77SDPqtyFAca-c2_1NMwagAj2va8GE9dU",
+    },
   };
 }
 

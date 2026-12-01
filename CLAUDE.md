@@ -2,6 +2,8 @@
 
 > Bu dosya Claude Code için proje context dosyasıdır. Proje klasörünün (`C:\Users\ardat\Desktop\PortfoySite`) köküne konulmalı, Claude Code otomatik olarak okur.
 
+> **Her oturumda:** Önce `DURUM.md` dosyasını oku (güncel durum, yapılacaklar, kararlar). Oturum sonunda `DURUM.md`'yi güncelle: yapılanları işaretle, oturum günlüğüne kısa not ekle.
+
 ## 1. Proje Özeti
 
 Mevcut site: https://arda-tuncay.vercel.app/ (Next.js, TypeScript, Tailwind — GitHub: `ArdaTuncay/portfolio`)

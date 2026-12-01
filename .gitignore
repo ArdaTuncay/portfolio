@@ -43,3 +43,6 @@ next-env.d.ts
 
 # screenshot script output
 /scripts/screenshots
+
+.vercel
+.env*

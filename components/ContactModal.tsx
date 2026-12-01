@@ -58,7 +58,7 @@ export function ContactModal({
       if (!dialog) return;
 
       const focusable = dialog.querySelectorAll<HTMLElement>(
-        'button, input, textarea, [href], [tabindex]:not([tabindex="-1"])'
+        'button:not([tabindex="-1"]), input:not([tabindex="-1"]), textarea, [href], [tabindex]:not([tabindex="-1"])'
       );
       if (focusable.length === 0) return;
 
@@ -87,11 +87,12 @@ export function ContactModal({
 
   async function onSubmit(data: FormValues) {
     setStatus("sending");
+    const website = dialogRef.current?.querySelector<HTMLInputElement>('input[name="website"]')?.value ?? "";
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        body: JSON.stringify({ ...data, website }),
       });
       if (!res.ok) throw new Error("send_failed");
       setStatus("success");
@@ -160,6 +161,14 @@ export function ContactModal({
               </motion.div>
             ) : (
               <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex flex-col gap-5">
+                <input
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="absolute -left-[9999px] h-0 w-0 opacity-0"
+                />
                 <Field label={t("nameLabel")} error={errors.name?.message}>
                   <input
                     {...register("name")}
