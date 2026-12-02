@@ -42,7 +42,7 @@ export async function POST(request: Request) {
 
   const { error } = await resend.emails.send({
     from: "Portfolyo <onboarding@resend.dev>",
-    to: "ceng.ardatuncay@gmail.com",
+    to: "ardatuncay05@gmail.com",
     replyTo: email,
     subject: `Portfolyo iletişim formu — ${name.replace(/[\r\n]+/g, " ")}`,
     text: `Gönderen: ${name} <${email}>\n\n${message}`,

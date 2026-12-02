@@ -52,7 +52,7 @@
 - [ ] Deneyim timeline'ını güncelle (`data/experience.ts`)
 - [ ] Beceriler listesini gözden geçir (`data/skills.ts`)
 - [ ] Blog: yazı eklenecek mi kararı
-- [ ] İletişim formu (Resend) yerelde test
+- [x] İletişim formu (Resend) yerelde test (2026-12-02, mail ardatuncay05@gmail.com'a geldi)
 - [ ] `npm run build` ve `npm run lint` temiz geçsin
 - [ ] Özel GitHub reposu açıp yedekle (onay bekliyor)
 - [ ] Vercel'e deploy, canlı siteyi yeni sürümle değiştir
@@ -74,9 +74,17 @@
 <!-- En yeni en üstte. Her oturumda: ne yapıldı, ne kaldı. -->
 
 ### 2026-12-02
+- `RESEND_API_KEY` `.env.local`'e eklendi. Resend hesabı ardatuncay05@gmail.com'a ait ve alan adı doğrulanmadığı için yalnızca bu adrese gönderebiliyor; form alıcısı `ardatuncay05@gmail.com` yapıldı. Yerel test başarılı.
+- Bekleyen: anahtarın Vercel paneline (Production) eklenmesi, sonra `git push origin main`.
 - Yeni sürüm yerelde açıldı (localhost:3000), ana sayfalar 200 dönüyor.
 - Bu takip dosyası oluşturuldu.
 - Plaka tespit projesinden model karşılaştırma görseli kaldırıldı (modeller plakayı yanlış okuyordu). Projede artık yalnızca arayüz görseli var.
+- İletişim formu: kod zaten hazırdı. Honeypot spam koruması ve bozuk istek kontrolü eklendi. Gereken tek şey `RESEND_API_KEY` (`.env.local` ve Vercel paneli > Settings > Environment Variables).
+- Google Search Console doğrulama kodu eski siteden taşındı.
+- Yayın kararı: yeni kod `ArdaTuncay/portfolio` reposunun main dalına gidecek. Eski site `v1-eski-site` etiketinde. Yerelde `git merge -s ours` ile eski geçmiş birleştirildi, force push gerekmiyor.
+- Not: git push/fetch için `git -c credential.helper= -c "credential.helper=!gh auth git-credential" ...` kullan, yoksa kimlik penceresinde takılıyor.
+- Not: `next build` çalışırken dev sunucusunun `.next` klasörü bozulur. Build sonrası `.next`'i silip dev'i yeniden başlat.
+- Sıradaki: Resend anahtarı eklenince formu yerelde test et, `git push origin main`, Vercel deploy'unu kontrol et.
 - Sıradaki: göz testi, sonra CV ve site içeriğinin güncellenmesi.
 
 ### 2026-12-01
