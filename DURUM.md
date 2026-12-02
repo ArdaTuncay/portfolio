@@ -9,7 +9,7 @@
 |---|---|
 | Proje klasörü | `C:\Users\ardat\Desktop\Projects\PortfoySite` |
 | Yerelde çalıştırma | `npm run dev` → http://localhost:3000 (`/tr`, `/en`) |
-| Canlı site | https://arda-tuncay.vercel.app (**eski sürüm**, yeni hali henüz yayında değil) |
+| Canlı site | https://arda-tuncay.vercel.app (yeni sürüm, 2026-12-02'den beri yayında) |
 | Eski kaynak repo | `ArdaTuncay/portfolio` (canlı sitenin kodu, **üzerine yazma**) |
 | Güvenli geri dönüş noktası | `git checkout guncel-proje-listesi-2026-12-01` (commit `f95fb59`) |
 | CV dosyaları | `public/cv-tr.pdf`, `public/cv-en.pdf` |
@@ -75,7 +75,9 @@
 
 ### 2026-12-02
 - `RESEND_API_KEY` `.env.local`'e eklendi. Resend hesabı ardatuncay05@gmail.com'a ait ve alan adı doğrulanmadığı için yalnızca bu adrese gönderebiliyor; form alıcısı `ardatuncay05@gmail.com` yapıldı. Yerel test başarılı.
-- Bekleyen: anahtarın Vercel paneline (Production) eklenmesi, sonra `git push origin main`.
+- Yeni sürüm yayında (commit `65ae280`, yerel dal `master` → uzak `main`). Sayfalar ve Search Console etiketi canlıda doğrulandı.
+- Canlıda form önce `send_failed` verdi (Vercel'deki anahtar değeri hatalıydı). Değer düzeltilip Redeploy yapıldı, canlı test başarılı, mail geldi.
+- Not: yerel dal adı `master`; push için `git push origin master:main` (upstream ayarlandı, artık `git push` yeter).
 - Yeni sürüm yerelde açıldı (localhost:3000), ana sayfalar 200 dönüyor.
 - Bu takip dosyası oluşturuldu.
 - Plaka tespit projesinden model karşılaştırma görseli kaldırıldı (modeller plakayı yanlış okuyordu). Projede artık yalnızca arayüz görseli var.
