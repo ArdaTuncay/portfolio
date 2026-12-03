@@ -9,7 +9,7 @@ import { useIsMobile, useRevealInView, revealMotion } from "@/hooks/useScrollRev
 
 const socialLinks = [
   { key: "github", href: "https://github.com/ArdaTuncay" },
-  { key: "linkedin", href: "https://linkedin.com/in/arda-tuncay-a893532a4" },
+  { key: "linkedin", href: "https://linkedin.com/in/ardatuncay" },
   { key: "email", href: "mailto:ceng.ardatuncay@gmail.com" },
 ] as const;
 

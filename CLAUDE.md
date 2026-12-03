@@ -82,7 +82,7 @@ coverImage:
 
 **Hakkımda:** Selçuk Üniversitesi Bilgisayar Mühendisliği 4. sınıf öğrencisi. Otonom sistemler, savunma sanayi teknolojileri ve yapay zeka odaklı çalışmalar. OpenCV/YOLOv8 tabanlı görüntü işleme, ROS 2 tabanlı robotik ve otonom araç algoritmaları üzerine aktif projeler. Hedef: YZ ve robotik sistemleri birleştirip karmaşık mühendislik problemlerine yenilikçi çözümler üretmek.
 
-**İletişim:** ceng.ardatuncay@gmail.com · github.com/ArdaTuncay · linkedin.com/in/arda-tuncay-a893532a4 · Konya / Denizli, Türkiye
+**İletişim:** ceng.ardatuncay@gmail.com · github.com/ArdaTuncay · linkedin.com/in/ardatuncay · Konya / Denizli, Türkiye
 
 **Beceriler:**
 - YZ & Görüntü İşleme: Python, OpenCV, YOLOv8, TensorFlow, PyTorch, scikit-learn, MediaPipe, Roboflow

@@ -74,6 +74,7 @@
 <!-- En yeni en üstte. Her oturumda: ne yapıldı, ne kaldı. -->
 
 ### 2026-12-03
+- LinkedIn adresi `linkedin.com/in/ardatuncay` olarak değişti: CV'ler (site + masaüstü/Files), `components/Contact.tsx` ve `CLAUDE.md` güncellendi.
 - CV baştan yenilendi (TR + EN, aynı şablon: Anton + Space Grotesk, sol koyu sütun, fotoğraf). `public/cv-tr.pdf` ve `public/cv-en.pdf` güncellendi, masaüstüne de kopyalandı.
 - CV kararları: unvan "Yapay Zeka & Yazılım Geliştiricisi"; 12 proje (Skorbord ve Futbol Tahmin hariç), her biri başlık + 2–4 ana teknoloji, "devam ediyor" etiketi yok; staj Haziran–Eylül 2025 (SQLite); GANO 3.23; TEKNOFEST rolü Yazılım/YZ sorumlusu (derece yok), İKAF-2026 katılımcı; basın İKA projesinin altında tek cümle; teknik beceriler 6 kategoriye sadeleştirildi; telefon ve fotoğraf iki sürümde de var; İngilizce B1.
 
