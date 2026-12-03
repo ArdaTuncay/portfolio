@@ -58,8 +58,8 @@
 - [ ] Vercel'e deploy, canlı siteyi yeni sürümle değiştir
 
 ### CV
-- [ ] CV içeriğini güncelle (projeler, deneyim, beceriler siteyle tutarlı olsun)
-- [ ] `cv-tr.pdf` ve `cv-en.pdf` yeniden üret ve `public/` altına koy
+- [x] CV içeriğini güncelle (projeler, deneyim, beceriler siteyle tutarlı olsun) (2026-12-03)
+- [x] `cv-tr.pdf` ve `cv-en.pdf` yeniden üret ve `public/` altına koy (2026-12-03)
 - [ ] `/cv` sayfasında önizleme ve indirmeyi kontrol et
 
 ### GitHub repoları (bkz. `portfolio-audit-report.md`)
@@ -72,6 +72,10 @@
 
 ## Oturum günlüğü
 <!-- En yeni en üstte. Her oturumda: ne yapıldı, ne kaldı. -->
+
+### 2026-12-03
+- CV baştan yenilendi (TR + EN, aynı şablon: Anton + Space Grotesk, sol koyu sütun, fotoğraf). `public/cv-tr.pdf` ve `public/cv-en.pdf` güncellendi, masaüstüne de kopyalandı.
+- CV kararları: unvan "Yapay Zeka & Yazılım Geliştiricisi"; 12 proje (Skorbord ve Futbol Tahmin hariç), her biri başlık + 2–4 ana teknoloji, "devam ediyor" etiketi yok; staj Haziran–Eylül 2025 (SQLite); GANO 3.23; TEKNOFEST rolü Yazılım/YZ sorumlusu (derece yok), İKAF-2026 katılımcı; basın İKA projesinin altında tek cümle; teknik beceriler 6 kategoriye sadeleştirildi; telefon ve fotoğraf iki sürümde de var; İngilizce B1.
 
 ### 2026-12-02
 - `RESEND_API_KEY` `.env.local`'e eklendi. Resend hesabı ardatuncay05@gmail.com'a ait ve alan adı doğrulanmadığı için yalnızca bu adrese gönderebiliyor; form alıcısı `ardatuncay05@gmail.com` yapıldı. Yerel test başarılı.
