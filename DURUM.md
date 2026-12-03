@@ -18,7 +18,7 @@
 
 ## Mevcut durum (2026-12-02)
 
-- 14 proje `data/projects.ts` içinde, durum etiketleriyle (tamamlandı / devam).
+- 15 proje `data/projects.ts` içinde, durum etiketleriyle (tamamlandı / devam).
 - 8 projenin ekran görüntüsü var: blok-patlat, futbol-tahmin, iskur, kuafor-bot, plaka-tespit, selcuk-ai, skorbord, zircle.
 - Yerel test: `/tr`, `/en`, `/tr/projeler`, `/tr/projeler/skorbord`, `/tr/cv`, `/tr/blog` sayfaları 200 dönüyor.
 - Commit edilmemiş: `.gitignore` (`.vercel`, `.env*` eklendi), `portfolio-audit-report.md` (izlenmiyor).
@@ -42,6 +42,7 @@
 | teknofest-tarim | Yapay Zeka | tamamlandı | yok |
 | blok-patlat | Oyun | devam | var |
 | kaos-parti-oyunu | Oyun | devam | yok |
+| servis-yonetim | Mobil | devam | yok |
 
 ## Yapılacaklar
 
@@ -72,6 +73,12 @@
 
 ## Oturum günlüğü
 <!-- En yeni en üstte. Her oturumda: ne yapıldı, ne kaldı. -->
+
+### 2026-12-03 (2)
+- GitHub'da `PartyGame`, `StajBildiriOtomasyon`, `iskur-otomasyon`, `servis-yonetim` public yapıldı (önce gizli bilgi taraması: dosya adları, `.env` geçmişi, ayar/betik/doküman içerikleri; gerçek anahtar bulunmadı).
+- Siteye `servis-yonetim` (Mobil, Flutter + Supabase) eklendi; KAOS, StajBot, İŞKUR projelerine GitHub linki eklendi. Toplam 15 proje.
+- Açık kalan riskler: StajBot `docs/DEVAM_RAPORU.md`'de sunucu IP'si ve bot Gmail adresi yazıyor; servis-yonetim `seed.js` tüm test hesaplarına `Test1234!` veriyor (canlı Supabase projesinde çalıştırıldıysa şifreler değişmeli); İŞKUR `vizesunum/` raporu (docx/pdf) okul bilgisi içerebilir, kontrol edilmedi.
+- Halen private: `ai-voice-pipeline`, `voice-conversion-rvc`, `iddia-bot`, `turinglab-ardatuncay`.
 
 ### 2026-12-03
 - LinkedIn adresi `linkedin.com/in/ardatuncay` olarak değişti: CV'ler (site + masaüstü/Files), `components/Contact.tsx` ve `CLAUDE.md` güncellendi.

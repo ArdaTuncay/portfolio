@@ -165,6 +165,9 @@ export const projects: Project[] = [
     description:
       "Selçuk Üniversitesi Teknoloji Fakültesi'nde İŞKUR programındaki öğrencilerin kaydı, aylık çalışma planı, QR kod ile devam takibi, izin hakları, sorumlu personel ve görev takibi ile aylık raporlarını yöneten bir web uygulaması. Dört farklı rol (öğrenci, fakülte yönetimi, birim yetkilisi, sorumlu personel) için ayrı ekranlar bulunuyor. İki giriş modu destekleniyor: yerel şifreli kayıtlı mod ve şifrenin üniversitenin OBİS sistemi üzerinden doğrulandığı OBİS'li mod. Dışa aktarma CSV ile yapılıyor; kurulum ve yedekleme PowerShell betikleriyle otomatikleştirildi.",
     tech: ["C#", "ASP.NET Core MVC", "Entity Framework Core", "SQL Server", "QRCoder"],
+    links: {
+      github: "https://github.com/ArdaTuncay/iskur-otomasyon",
+    },
     images: [
       {
         src: "/projects/iskur/iskur-01-genel-bakis.png",
@@ -249,6 +252,20 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "servis-yonetim",
+    title: "Servis Yönetim Sistemi",
+    category: "Mobil",
+    status: "devam",
+    summary:
+      "Öğrenci servis firmaları için güzergâh, durak ve yoklama yöneten, yönetici ve şoför ekranlı Flutter uygulaması.",
+    description:
+      "Öğrenci servis firmaları için geliştirilen, Flutter ve Supabase tabanlı bir servis yönetim uygulaması. Yönetici ekranında öğrenciler, güzergâhlar ve duraklar düzenleniyor, raporlar görüntüleniyor; şoför ekranında ise kendisine atanan güzergâh adım adım yürütülüp öğrenci binişleri yoklama olarak kaydediliyor. Adresler OpenStreetMap Nominatim ile koordinata çevriliyor, durak sıralaması ve rota OSRM ile hesaplanıyor, duraklara Google Maps bağlantısıyla yol tarifi açılabiliyor. Veritabanı çok kiracılı (multi-tenant) tasarlandı: her firma yalnızca kendi verisini görüyor ve bu ayrım Supabase üzerinde Row Level Security politikalarıyla veritabanı seviyesinde sağlanıyor.",
+    tech: ["Flutter", "Dart", "Supabase", "PostgreSQL", "OSRM", "OpenStreetMap"],
+    links: {
+      github: "https://github.com/ArdaTuncay/servis-yonetim",
+    },
+  },
+  {
     slug: "stajbot",
     title: "StajBot — Staj İlanı Bildirim Botu",
     category: "Otomasyon",
@@ -258,6 +275,9 @@ export const projects: Project[] = [
     description:
       "Seçilen şehirlerdeki yazılım stajı ilanlarını, yazılım etkinliklerini ve faydalı haberleri toplayıp Telegram üzerinden bildiren kişisel bir bot. Şirketlerin resmi ilan API'lerinden (Greenhouse, Lever) düzenli aralıklarla veri çekiyor, iş alarmı e-postalarını Gmail üzerinden okuyor. İlanın konumunu (81 il, ilçe ve teknokentler) ve türünü kendisi tespit ediyor, farklı kaynaklardan gelen aynı ilanı bir kez gönderiyor. Anlık, günlük veya haftalık özet; sessiz saatler, anahtar kelime filtresi, kaydetme ve son başvuru hatırlatması destekleniyor. Bir kaynak bozulduğunda yöneticiye otomatik uyarı gidiyor; Docker ile Oracle Cloud üzerinde çalışıyor.",
     tech: ["Python", "Telegram Bot API", "Docker", "Oracle Cloud"],
+    links: {
+      github: "https://github.com/ArdaTuncay/StajBildiriOtomasyon",
+    },
   },
   {
     slug: "teknofest-havacilik-ai",
@@ -309,5 +329,8 @@ export const projects: Project[] = [
     description:
       "2-4 oyunculu, online çok oyunculu, eğik üstten kameralı bir 3D parti oyunu (kod adı KAOS). Oyuncular oda koduyla buluşuyor, art arda rastgele mini oyunlar oynayıp sıralamaya göre puan topluyor; itiş kakış, tutup fırlatma ve sabotaj üzerine kurulu. İlk sürüm için Sıcak Bomba, Çöken Zemin ve İtiş Ringi mini oyunları planlanıyor. Unity 6 ve Photon Fusion 2 (Host Mode) ile geliştiriliyor, PC/Steam hedefleniyor. Proje erken geliştirme aşamasında.",
     tech: ["Unity", "C#", "URP", "Photon Fusion 2"],
+    links: {
+      github: "https://github.com/ArdaTuncay/PartyGame",
+    },
   },
 ];
